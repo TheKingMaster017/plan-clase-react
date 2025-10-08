@@ -1,0 +1,34 @@
+{
+ "cursos": [
+ "Primer Grado",
+ "Segundo Grado",
+ "Tercer Grado",
+ "Cuarto Grado",
+ "Quinto Grado",
+ "Sexto Grado"
+ ],
+ "temas": [
+ "Matemáticas Básicas",
+ "Lenguaje y Comunicación",
+ "Ciencias Naturales",
+ "Estudios Sociales",
+ "Educación Artística",
+ "Tecnología e Informática"
+ ],
+ "recursos": [
+ "Pizarra digital",
+ "Tabletas educativas",
+ "Material impreso",
+ "Videos educativos",
+ "Juegos didácticos",
+ "Laboratorio virtual"
+ ],
+ "estrategias": [
+ "Aprendizaje basado en proyectos",
+ "Aprendizaje cooperativo",
+ "Clase invertida (Flipped Classroom)",
+ "Gamificación",
+ "Resolución de problemas",
+ "Debates dirigidos"
+ ]
+} 
