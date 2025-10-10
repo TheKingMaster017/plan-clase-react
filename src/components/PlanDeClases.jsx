@@ -1,5 +1,9 @@
-import { useState } from 'react';
+// PlanDeClases.jsx (Con lógica PDF integrada)
+
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf'; 
 
 function PlanDeClases() {
   const [clases, setClases] = useState([
@@ -31,6 +35,9 @@ function PlanDeClases() {
     duracion: "",
   });
 
+  // Referencia para capturar el contenedor de la lista de clases para el PDF
+  const listaRef = useRef(null); 
+
   const agregarClase = () => {
     const camposLlenos = Object.values(nuevaClase).every((v) => v.trim() !== "");
     if (camposLlenos) {
@@ -55,8 +62,24 @@ function PlanDeClases() {
   const eliminarClase = (id) => {
     setClases(clases.filter((clase) => clase.id !== id));
   };
+  
+  // Función para generar el PDF de toda la lista
+  const generarPDFDeLaLista = async () => {
+    if (!listaRef.current) return;
+    
+    const element = listaRef.current;
+    
+    const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+    const imgData = canvas.toDataURL('image/png');
 
-  // --- Animaciones ---
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width; 
+
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+    pdf.save(`lista-clases-completa.pdf`);
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
@@ -95,7 +118,6 @@ function PlanDeClases() {
         Planificador de Clases
       </motion.h2>
 
-      {/* FORMULARIO */}
       <motion.div
         className="formulario"
         variants={formVariants}
@@ -109,7 +131,6 @@ function PlanDeClases() {
       >
         <h3 style={{ color: "#1f3c88", marginBottom: "10px" }}>Agregar Nueva Clase</h3>
 
-        {/* Datos del docente */}
         <div className="celda-datos" style={{ marginBottom: "15px" }}>
           <input
             type="text"
@@ -137,7 +158,6 @@ function PlanDeClases() {
           />
         </div>
 
-        {/* Logros */}
         <div className="celda" style={{ marginBottom: "10px" }}>
           <textarea
             placeholder="Logros a alcanzar"
@@ -146,7 +166,6 @@ function PlanDeClases() {
           />
         </div>
 
-        {/* Recursos */}
         <div className="celda" style={{ marginBottom: "10px" }}>
           <textarea
             placeholder="Recursos"
@@ -155,7 +174,6 @@ function PlanDeClases() {
           />
         </div>
 
-        {/* Estrategias */}
         <div className="celda" style={{ marginBottom: "10px" }}>
           <textarea
             placeholder="Estrategias Didácticas"
@@ -174,7 +192,6 @@ function PlanDeClases() {
           />
         </div>
 
-        {/* Duración */}
         <div className="celda" style={{ marginBottom: "15px" }}>
           <input
             type="text"
@@ -201,9 +218,27 @@ function PlanDeClases() {
         </motion.button>
       </motion.div>
 
-      {/* LISTA DE CLASES */}
-      <div className="lista-clases">
+      <div className="lista-clases" ref={listaRef}> 
         <h3 style={{ color: "#1f3c88", marginBottom: "15px" }}>Clases Programadas</h3>
+        
+        {/* Botón de Descarga PDF de la Lista Completa */}
+        <motion.button
+            onClick={generarPDFDeLaLista}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            style={{ 
+                backgroundColor: "#881f3c", 
+                color: "white", 
+                border: "none", 
+                padding: "10px 20px", 
+                borderRadius: "8px", 
+                cursor: "pointer",
+                marginBottom: "20px",
+            }}
+        >
+            Descargar Lista Completa (PDF) 📄
+        </motion.button>
+        
         <AnimatePresence>
           {clases.map((clase) => (
             <motion.div
@@ -266,4 +301,4 @@ function PlanDeClases() {
   );
 }
 
-export default PlanDeClases;
+export default PlanDeClases; 
